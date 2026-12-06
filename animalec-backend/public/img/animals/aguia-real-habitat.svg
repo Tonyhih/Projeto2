@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d4037"/>
+      <stop offset="1" stop-color="#bcaaa4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#g)"/>
+  <path d="M0 300 Q160 220 320 290 T640 270 V420 H0Z" fill="rgba(0,0,0,.18)"/><circle cx="540" cy="80" r="40" fill="rgba(255,255,255,.5)"/>
+  <text x="320" y="245" font-size="120" text-anchor="middle" font-family="'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif">🦅</text>
+  <rect x="0" y="352" width="640" height="68" fill="rgba(0,0,0,.35)"/>
+  <text x="24" y="396" font-size="28" font-weight="700" fill="#fff" font-family="Arial, Helvetica, sans-serif">Águia-real</text>
+  <text x="616" y="396" font-size="18" text-anchor="end" fill="#fff" font-family="Arial, Helvetica, sans-serif" opacity=".85">Habitat: escarpa</text>
+</svg>

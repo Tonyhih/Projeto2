@@ -1,0 +1,644 @@
+{
+  "info": {
+    "name": "Animalec API (MiniProj2)",
+    "description": "Pedidos de teste da API Animalec. Corre primeiro 'Login (admin)'.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "animalId",
+      "value": ""
+    },
+    {
+      "key": "sponsorId",
+      "value": ""
+    },
+    {
+      "key": "expertId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Login (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const token = pm.response.headers.get('Authorization');",
+                  "pm.collectionVariables.set('token', token);",
+                  "pm.test('Token recebido', () => pm.expect(token).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Perfil do token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Animais",
+      "item": [
+        {
+          "name": "Listar animais",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/animals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "animals"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const lince = pm.response.json().body.find(a => a.name === 'Lince-ibérico');",
+                  "if (lince) pm.collectionVariables.set('animalId', lince._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalhe do animal",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/animals/{{animalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "animals",
+                "{{animalId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Patrocinadores públicos do animal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/animals/{{animalId}}/sponsors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "animals",
+                "{{animalId}}",
+                "sponsors"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Especialistas públicos do animal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/animals/{{animalId}}/experts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "animals",
+                "{{animalId}}",
+                "experts"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sponsors",
+      "item": [
+        {
+          "name": "Listar (Ouro, ativos)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sponsors?nivel=Ouro&ativo=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sponsors"
+              ],
+              "query": [
+                {
+                  "key": "nivel",
+                  "value": "Ouro"
+                },
+                {
+                  "key": "ativo",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar patrocinador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sponsors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sponsors"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Patrocinador Postman\",\n  \"tipo\": \"Empresa\",\n  \"nivel\": \"Prata\",\n  \"email\": \"postman@exemplo.pt\",\n  \"animais\": [\n    \"{{animalId}}\"\n  ],\n  \"dataInicio\": \"2026-01-01\",\n  \"dataFim\": \"2026-12-31\",\n  \"valorAnual\": 500,\n  \"ativo\": true,\n  \"mensagem\": \"Criado no Postman\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('sponsorId', pm.response.json().body._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalhe",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sponsors/{{sponsorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sponsors",
+                "{{sponsorId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar (desativar)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sponsors/{{sponsorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sponsors",
+                "{{sponsorId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Erro: dataFim < dataInicio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sponsors/{{sponsorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sponsors",
+                "{{sponsorId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dataInicio\": \"2026-06-01\",\n  \"dataFim\": \"2026-01-01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Remover",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sponsors/{{sponsorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sponsors",
+                "{{sponsorId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Experts",
+      "item": [
+        {
+          "name": "Listar (Felidae, disponíveis)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/experts?especialidade=Felidae&disponivel=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "experts"
+              ],
+              "query": [
+                {
+                  "key": "especialidade",
+                  "value": "Felidae"
+                },
+                {
+                  "key": "disponivel",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar especialista",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/experts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "experts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Doutor(a)\",\n  \"nome\": \"Especialista Postman\",\n  \"instituicao\": \"Universidade de Exemplo\",\n  \"especialidade\": \"Felidae\",\n  \"animais\": [\n    \"{{animalId}}\"\n  ],\n  \"email\": \"expert@exemplo.pt\",\n  \"orcid\": \"0000-0002-1825-0097\",\n  \"disponivel\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('expertId', pm.response.json().body._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalhe",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/experts/{{expertId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "experts",
+                "{{expertId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/experts/{{expertId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "experts",
+                "{{expertId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"biografia\": \"Atualizado no Postman\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Erro: sem animais",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/experts/{{expertId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "experts",
+                "{{expertId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"animais\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Remover",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/experts/{{expertId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "experts",
+                "{{expertId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Outros",
+      "item": [
+        {
+          "name": "Painel (stats)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "stats"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ranking (público)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/ranking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "ranking"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Quizzes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/quizzes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "quizzes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Contacto (público)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "contacts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Visitante\",\n  \"email\": \"visitante@exemplo.pt\",\n  \"message\": \"Olá!\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+/* Identidade visual do Animalec (verde) por cima do Bootstrap 4 */
+:root {
+  --verde: #2e7d32;
+  --verde-escuro: #1b5e20;
+  --verde-claro: #e8f5e9;
+  --texto: #1f2a1f;
+  --muted: #5f6b5f;
+  --borda: #d7e3d7;
+}
+
+body {
+  color: var(--texto);
+  background: #f6f9f5;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+  color: var(--verde);
+}
+a:hover {
+  color: var(--verde-escuro);
+}
+
+/* Bootstrap: cor primária e "success" no verde da marca */
+.btn-success,
+.btn-primary {
+  background-color: var(--verde);
+  border-color: var(--verde);
+}
+.btn-success:hover,
+.btn-primary:hover,
+.btn-success:focus,
+.btn-primary:focus {
+  background-color: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+}
+.btn-outline-success {
+  color: var(--verde);
+  border-color: var(--verde);
+}
+.btn-outline-success:hover {
+  background-color: var(--verde);
+  border-color: var(--verde);
+}
+.bg-animalec {
+  background-color: var(--verde-escuro) !important;
+}
+.text-animalec {
+  color: var(--verde) !important;
+}
+
+/* Títulos de página */
+.page-title {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--verde-escuro);
+  margin: 1.5rem 0 1rem;
+}
+.page-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--verde);
+  margin: 0.5rem auto 0;
+}
+.page-title.text-left::after {
+  margin-left: 0;
+}
+
+/* Avatar na barra de navegação */
+.avatar {
+  width: 40px;
+  height: 40px;
+}
+
+/* Tabelas do back-office */
+.table thead.thead-dark th {
+  background-color: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+}
+.table td {
+  vertical-align: middle;
+}
+
+/* "Chips" de animais associados */
+.chip {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  margin: 0.1rem 0.2rem 0.1rem 0;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Etiquetas de nível dos patrocinadores */
+.nivel-Ouro {
+  background: #fff3c4;
+  color: #7a5b00;
+  border: 1px solid #e8c547;
+}
+.nivel-Prata {
+  background: #eceff1;
+  color: #37474f;
+  border: 1px solid #b0bec5;
+}
+.nivel-Bronze {
+  background: #f6e1d3;
+  color: #6d3d1f;
+  border: 1px solid #d3a07f;
+}
+
+/* Etiqueta "novo" do menu lateral */
+.tag-novo {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: lowercase;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #ffd54f;
+  color: #4e3b00;
+}
+
+/* Formulários do back-office organizados em fieldsets */
+fieldset.form-section {
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.5rem 1.25rem 1rem;
+  margin-bottom: 1rem;
+}
+fieldset.form-section legend {
+  width: auto;
+  padding: 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--verde-escuro);
+}
+.obrigatorio::after {
+  content: " *";
+  color: #c62828;
+}
+
+/* Grelha de checkboxes de animais */
+.animal-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.25rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #fbfdfb;
+}
+.animal-checks.is-invalid {
+  border-color: #dc3545;
+}
+
+/* Cartão de pré-visualização (aside) */
+.preview {
+  position: sticky;
+  top: 1rem;
+}
+.preview-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  background: var(--verde-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--verde);
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+/* Secções da página principal */
+.home-header {
+  background: linear-gradient(135deg, #1b5e20, #43a047);
+  color: #fff;
+  border-radius: 0 0 1.5rem 1.5rem;
+  padding: 3.5rem 1rem;
+}
+.home-section {
+  padding: 3rem 1rem;
+}
+.home-rules {
+  background: var(--verde);
+  color: #fff;
+}
+.home-footer {
+  background: #263238;
+  color: #eceff1;
+}
+.home-footer a {
+  color: #a5d6a7;
+}
+.copyright {
+  background: #1c262b;
+  color: #b0bec5;
+  font-size: 0.85rem;
+}
+
+/* Cartões de animais e de especialistas */
+.card-animal .card-img-top {
+  aspect-ratio: 32 / 21;
+  object-fit: cover;
+}
+.card-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1.25rem rgba(27, 94, 32, 0.15);
+}
+.star {
+  cursor: pointer;
+}
+
+/* Back-office: menu lateral */
+.admin-menu .nav-link {
+  white-space: nowrap;
+  color: var(--texto);
+  border-radius: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin-menu .nav-link.router-link-exact-active,
+.admin-menu .nav-link.active {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-weight: 700;
+}
+.admin-menu .menu-group {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1rem 0 0.25rem 0.5rem;
+}
+
+@media (max-width: 860px) {
+  .preview {
+    position: static;
+  }
+}
+
+/* Títulos longos (p. ex. "Patrocinadores (Sponsors)") em ecrãs pequenos */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+}

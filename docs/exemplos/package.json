@@ -1,0 +1,13 @@
+{
+  "name": "animalec-api-exemplos",
+  "private": true,
+  "type": "module",
+  "description": "Exemplos de consumo da API Animalec com fetch nativo e com axios",
+  "scripts": {
+    "fetch": "node api-fetch.mjs",
+    "axios": "node api-axios.mjs"
+  },
+  "dependencies": {
+    "axios": "^1.13.2"
+  }
+}
