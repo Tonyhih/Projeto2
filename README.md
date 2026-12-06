@@ -108,9 +108,6 @@ ORCID, website, fotografia, país, biografia e disponibilidade.
 
 ## Notas sobre a reconstrução
 
-O professor não forneceu o código, por isso o projeto foi escrito a partir do livro
-(apêndices A.2 e A.3). Diferenças em relação ao livro:
-
 - **Versões atuais do back-end:** Express 5 e Mongoose 9. O front-end mantém Vue 2 + Vuex +
   BootstrapVue, como no livro, porque o BootstrapVue não funciona com Vue 3.
 - **Imagens dos animais:** são ilustrações SVG servidas pelo próprio back-end
